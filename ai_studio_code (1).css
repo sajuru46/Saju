@@ -1,0 +1,222 @@
+/* Admin Specific Styles */
+.admin-navbar {
+  background-color: var(--dark-green);
+  color: var(--white-color);
+  padding: 15px 0;
+  box-shadow: var(--box-shadow);
+}
+
+.admin-navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.admin-navbar .logo {
+  display: flex;
+  align-items: center;
+}
+
+.admin-navbar .logo img {
+  height: 45px;
+  margin-right: 10px;
+}
+
+.admin-navbar .logo span {
+  font-size: 1.4em;
+  font-weight: bold;
+}
+
+.admin-navbar nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.admin-navbar nav ul li {
+  margin-left: 25px;
+}
+
+.admin-navbar nav ul li a {
+  text-decoration: none;
+  color: var(--white-color);
+  font-weight: bold;
+  transition: color var(--transition-speed);
+}
+
+.admin-navbar nav ul li a:hover,
+.admin-navbar nav ul li a.active {
+  color: var(--light-green);
+}
+
+.admin-main {
+  padding: 40px 0;
+}
+
+.admin-section {
+  background-color: var(--white-color);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: var(--box-shadow);
+  margin-bottom: 30px;
+}
+
+.admin-section h2, .admin-section h3 {
+  color: var(--dark-green);
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--light-green);
+  padding-bottom: 10px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+  width: calc(100% - 22px); /* Account for padding and border */
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  font-size: 1em;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.product-form-container .btn {
+  margin-right: 10px;
+}
+
+.admin-table-container {
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+.admin-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.admin-table-container th,
+.admin-table-container td {
+  border: 1px solid var(--border-color);
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.admin-table-container th {
+  background-color: var(--light-green);
+  font-weight: bold;
+  color: var(--dark-green);
+}
+
+.admin-table-container tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.admin-table-container td img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.admin-table-container .action-buttons button {
+  margin-right: 8px;
+  padding: 6px 12px;
+  font-size: 0.9em;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.admin-table-container .edit-btn {
+  background-color: #2196F3; /* Blue */
+  color: white;
+  border: none;
+}
+
+.admin-table-container .delete-btn {
+  background-color: #f44336; /* Red */
+  color: white;
+  border: none;
+}
+
+.admin-table-container .status-dropdown {
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--white-color);
+}
+
+/* Responsive Admin Styles */
+@media (max-width: 768px) {
+  .admin-navbar .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .admin-navbar nav ul {
+    flex-direction: column;
+    margin-top: 15px;
+  }
+  .admin-navbar nav ul li {
+    margin: 10px 0;
+  }
+  .admin-navbar .logo {
+    margin-bottom: 15px;
+  }
+  .admin-table-container table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap; /* Prevent wrapping of cells */
+  }
+  .admin-table-container thead {
+    display: none; /* Hide table header on small screens */
+  }
+  .admin-table-container tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .admin-table-container td {
+    display: block;
+    text-align: right;
+    border: none;
+    position: relative;
+    padding-left: 50%; /* Space for the pseudo-element label */
+  }
+  .admin-table-container td::before {
+    content: attr(data-label); /* Use data-label for the field name */
+    position: absolute;
+    left: 10px;
+    width: calc(50% - 20px);
+    padding-right: 10px;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: bold;
+    color: var(--dark-green);
+  }
+  .admin-table-container td:first-child {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+  .admin-table-container td:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+}

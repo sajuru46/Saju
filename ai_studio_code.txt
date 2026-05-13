@@ -1,0 +1,26 @@
+আস্থার বাজার/
+├── public/
+│   ├── index.html
+│   ├── css/
+│   │   ├── style.css
+│   │   └── admin.css
+│   ├── js/
+│   │   ├── main.js
+│   │   ├── auth.js
+│   │   ├── products.js
+│   │   ├── cart.js
+│   │   ├── orders.js
+│   │   └── admin.js
+│   ├── assets/
+│   │   ├── images/
+│   │   │   ├── logo.png
+│   │   │   └── hero-banner.jpg
+│   │   │   └── ... (product images)
+│   │   ├── icons/
+│   │   │   ├── whatsapp.png
+│   │   │   └── facebook.png
+│   │   └── fonts/
+│   │       └── ... (Bengali fonts if needed)
+├── firebase-config.js
+├── .gitignore
+├── README.md

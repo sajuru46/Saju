@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আস্থার বাজার | সেরা অর্গানিক পণ্য</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+  </head>
+  <body>
+    <div id="loading-spinner" class="loading-spinner"></div>
+    <header class="navbar">
+      <div class="container">
+        <div class="logo">
+          <img src="./assets/images/logo.png" alt="আস্থার বাজার লোগো" />
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#home">হোম</a></li>
+            <li><a href="#products">পণ্য</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropbtn">ক্যাটাগরি</a>
+              <div class="dropdown-content">
+                <a href="#category-mango">আম</a>
+                <a href="#category-fish">মাছ</a>
+                <a href="#category-honey">মধু</a>
+                <a href="#category-organic">অর্গানিক খাবার</a>
+              </div>
+            </li>
+            <li><a href="#reviews">রিভিউ</a></li>
+            <li><a href="#contact">যোগাযোগ</a></li>
+          </ul>
+        </nav>
+        <div class="user-actions">
+          <button id="login-btn" class="btn primary-btn">লগইন</button>
+          <button id="signup-btn" class="btn outline-btn">সাইন আপ</button>
+          <button id="logout-btn" class="btn outline-btn" style="display: none;">লগআউট</button>
+          <a href="#" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i> (<span id="cart-count">0</span>)
+          </a>
+          <!-- Admin link, visible only to admins -->
+          <a href="./admin.html" id="admin-link" class="btn admin-btn" style="display: none;">অ্যাডমিন</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Banner Section -->
+      <section id="hero" class="hero-banner">
+        <div class="container">
+          <h1>টাটকা অর্গানিক পণ্য আপনার দোরগোড়ায়</h1>
+          <p>সরাসরি খামার থেকে আপনার টেবিলে, আস্থার সাথে কিনুন।</p>
+          <a href="#products" class="btn primary-btn">পণ্য দেখুন</a>
+        </div>
+      </section>
+
+      <!-- Featured Products Section -->
+      <section id="products" class="product-section container">
+        <h2>আমাদের বিশেষ পণ্য</h2>
+        <div id="featured-products-container" class="product-grid">
+          <!-- Products will be dynamically loaded here -->
+        </div>
+      </section>
+
+      <!-- Discount Products Section -->
+      <section id="discount-products" class="product-section container">
+        <h2>ডিসকাউন্ট পণ্য</h2>
+        <div id="discount-products-container" class="product-grid">
+          <!-- Discount products will be dynamically loaded here -->
+        </div>
+      </section>
+
+      <!-- Customer Reviews Section -->
+      <section id="reviews" class="reviews-section container">
+        <h2>গ্রাহক রিভিউ</h2>
+        <div class="review-carousel">
+          <!-- Reviews will be dynamically loaded here -->
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <div class="contact-info">
+            <h3>যোগাযোগ</h3>
+            <p>ইমেইল: info@astharbazar.com</p>
+            <p>ফোন: +880 1XXXXXXXXX</p>
+            <p>ঠিকানা: ঢাকা, বাংলাদেশ</p>
+          </div>
+          <div class="social-media">
+            <h3>আমাদের সাথে থাকুন</h3>
+            <a href="https://www.facebook.com/yourpage" target="_blank"
+              ><img src="./assets/icons/facebook.png" alt="Facebook"
+            /></a>
+            <a href="https://wa.me/8801XXXXXXXXX" target="_blank"
+              ><img src="./assets/icons/whatsapp.png" alt="WhatsApp"
+            /></a>
+          </div>
+        </div>
+        <p class="copyright">&copy; 2023 আস্থার বাজার। সর্বস্বত্ব সংরক্ষিত।</p>
+      </div>
+    </footer>
+
+    <!-- Login/Signup Modals (Hidden by default) -->
+    <div id="auth-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2 id="modal-title">লগইন</h2>
+        <form id="auth-form">
+          <input type="email" id="auth-email" placeholder="ইমেইল" required />
+          <input type="password" id="auth-password" placeholder="পাসওয়ার্ড" required />
+          <button type="submit" id="auth-submit-btn" class="btn primary-btn">লগইন</button>
+          <p class="toggle-auth-mode">
+            নতুন? <a href="#" id="toggle-to-signup">সাইন আপ করুন</a>
+          </p>
+          <p class="toggle-auth-mode" style="display: none;">
+            ইতিমধ্যে একটি অ্যাকাউন্ট আছে? <a href="#" id="toggle-to-login">লগইন করুন</a>
+          </p>
+          <p id="auth-error" class="error-message" style="display: none;"></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add to Cart Confirmation Modal -->
+    <div id="add-to-cart-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>আপনার কার্ট</h2>
+        <div id="cart-items-display">
+          <!-- Cart items will be displayed here -->
+        </div>
+        <p>মোট: <span id="cart-total">0</span> টাকা</p>
+        <button id="checkout-btn" class="btn primary-btn">অর্ডার করুন</button>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal (for individual product view) -->
+    <div id="product-detail-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <div id="product-detail-content">
+          <!-- Product details will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Global JS and Firebase Initialization -->
+    <script src="./firebase-config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/products.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/main.js"></script>
+    <!-- Font Awesome for icons -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
+      integrity="sha512-uUlHVf9j+r5J7KkX0r/L2PZ1+C8j2K+vA8+sD5VbB5x5k6q1r0+l0g/w0q9wz0g0Q=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </body>
+</html>

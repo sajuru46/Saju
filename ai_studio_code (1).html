@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আস্থার বাজার | অ্যাডমিন প্যানেল</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+  </head>
+  <body>
+    <div id="loading-spinner" class="loading-spinner"></div>
+    <header class="admin-navbar">
+      <div class="container">
+        <div class="logo">
+          <img src="./assets/images/logo.png" alt="আস্থার বাজার লোগো" />
+          <span>অ্যাডমিন প্যানেল</span>
+        </div>
+        <nav>
+          <ul>
+            <li><a href="#dashboard">ড্যাশবোর্ড</a></li>
+            <li><a href="#products-management">পণ্য ব্যবস্থাপনা</a></li>
+            <li><a href="#orders-management">অর্ডার ব্যবস্থাপনা</a></li>
+            <li><a href="#settings">সেটিংস</a></li>
+          </ul>
+        </nav>
+        <button id="admin-logout-btn" class="btn outline-btn">লগআউট</button>
+      </div>
+    </header>
+
+    <main class="admin-main container">
+      <section id="dashboard" class="admin-section">
+        <h2>ড্যাশবোর্ড</h2>
+        <p>স্বাগতম, অ্যাডমিন!</p>
+        <!-- Quick stats, summary etc. -->
+      </section>
+
+      <section id="products-management" class="admin-section">
+        <h2>পণ্য ব্যবস্থাপনা</h2>
+
+        <div class="product-form-container">
+          <h3>পণ্য যোগ/সম্পাদনা করুন</h3>
+          <form id="product-form">
+            <input type="hidden" id="product-id" />
+            <div class="form-group">
+              <label for="product-name">পণ্যের নাম (বাংলা)</label>
+              <input type="text" id="product-name" required />
+            </div>
+            <div class="form-group">
+              <label for="product-description">পণ্যের বিবরণ (বাংলা)</label>
+              <textarea id="product-description" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="product-price">মূল্য</label>
+              <input type="number" id="product-price" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="product-discount">ডিসকাউন্ট (%)</label>
+              <input type="number" id="product-discount" min="0" max="100" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="product-category">ক্যাটাগরি</label>
+              <select id="product-category" required>
+                <option value="">নির্বাচন করুন</option>
+                <option value="Mango">আম</option>
+                <option value="Fish">মাছ</option>
+                <option value="Honey">মধু</option>
+                <option value="Organic Food">অর্গানিক খাবার</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="product-stock">স্টক</label>
+              <input type="number" id="product-stock" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="product-image">পণ্যের ছবি</label>
+              <input type="file" id="product-image" accept="image/*" />
+              <img id="current-product-image" src="" alt="বর্তমান ছবি" style="max-width: 100px; margin-top: 10px; display: none;" />
+            </div>
+            <button type="submit" class="btn primary-btn">পণ্য সংরক্ষণ করুন</button>
+            <button type="button" id="clear-form-btn" class="btn outline-btn">ফর্ম পরিষ্কার করুন</button>
+          </form>
+        </div>
+
+        <h3>বিদ্যমান পণ্য</h3>
+        <input type="text" id="product-search" placeholder="পণ্য খুঁজুন..." />
+        <div id="product-list" class="admin-table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ছবি</th>
+                <th>নাম</th>
+                <th>মূল্য</th>
+                <th>ডিসকাউন্ট</th>
+                <th>ক্যাটাগরি</th>
+                <th>স্টক</th>
+                <th>কর্ম</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Products will be loaded dynamically here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="orders-management" class="admin-section">
+        <h2>অর্ডার ব্যবস্থাপনা</h2>
+        <input type="text" id="order-search" placeholder="অর্ডার আইডি বা গ্রাহকের ইমেইল খুঁজুন..." />
+        <div id="order-list" class="admin-table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>অর্ডার আইডি</th>
+                <th>গ্রাহকের ইমেইল</th>
+                <th>মোট</th>
+                <th>তারিখ</th>
+                <th>স্ট্যাটাস</th>
+                <th>কর্ম</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Orders will be loaded dynamically here -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="settings" class="admin-section">
+        <h2>সেটিংস</h2>
+        <div class="form-group">
+          <label for="business-logo-upload">ব্যবসায়িক লোগো আপলোড করুন</label>
+          <input type="file" id="business-logo-upload" accept="image/*" />
+          <img id="current-business-logo" src="" alt="বর্তমান লোগো" style="max-width: 150px; margin-top: 10px;" />
+          <button id="upload-logo-btn" class="btn primary-btn" style="margin-top: 10px;">লোগো সংরক্ষণ করুন</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./firebase-config.js"></script>
+    <script src="./js/admin.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"
+      integrity="sha512-uUlHVf9j+r5J7KkX0r/L2PZ1+C8j2K+vA8+sD5VbB5x5k6q1r0+l0g/w0q9wz0g0Q=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </body>
+</html>
